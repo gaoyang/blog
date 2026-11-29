@@ -101,7 +101,7 @@
   transition: transform 150ms linear;
 }
 
-.notion-collection-card-cover span{
+.notion-collection-card-cover span {
   display: block !important;
 }
 
@@ -394,6 +394,6 @@
   color: var(--fg-color-2);
 }
 
-.notion-equation.notion-equation-block{
+.notion-equation.notion-equation-block {
   align-items: center;
 }
