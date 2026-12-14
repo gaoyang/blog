@@ -10,7 +10,7 @@ export default siteConfig({
 
   // basic site info (required)
   name: `Gaoyang's Blog`,
-  domain: 'leigaoyang.com',
+  domain: 'lgysh.cn',
   author: 'gaoyang',
 
   // open graph metadata (optional)
