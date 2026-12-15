@@ -25,6 +25,7 @@ import { useDarkMode } from '@/lib/use-dark-mode'
 
 import { Footer } from './Footer'
 import { GitHubShareButton } from './GitHubShareButton'
+import { createCodeWithMermaid } from './MermaidCode'
 import { NotionPageHeader } from './NotionPageHeader'
 import { PageAside } from './PageAside'
 
@@ -175,10 +176,12 @@ const propertyTextValue = (
   return defaultFn()
 }
 
+const CodeWithMermaid = createCodeWithMermaid(Code)
+
 const notionRendererComponents: Partial<NotionComponents> = {
   nextImage: Image,
   nextLink: Link,
-  Code,
+  Code: CodeWithMermaid,
   Collection,
   Equation,
   Pdf,
