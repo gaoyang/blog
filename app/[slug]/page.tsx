@@ -205,17 +205,19 @@ export default async function SlugPage({ params }: SlugPageProps) {
 
           {/* Cover image */}
           {cover && (
-            <div className='corner-frame relative mt-8 aspect-video w-full overflow-hidden rounded-lg border border-white/12 bg-surface'>
-              <img
-                src={optimizeNotionImage(cover, 1400) ?? cover}
-                alt={title}
-                decoding='async'
-                style={{
-                  objectPosition: `center ${(1 - coverPosition) * 100}%`
-                }}
-                className='size-full object-cover'
-              />
-              <div className='scanline-overlay pointer-events-none absolute inset-0 opacity-35' />
+            <div className='corner-frame relative mt-8 aspect-video w-full border border-white/12 bg-surface'>
+              <div className='relative size-full overflow-hidden rounded-[2px]'>
+                <img
+                  src={optimizeNotionImage(cover, 1400) ?? cover}
+                  alt={title}
+                  decoding='async'
+                  style={{
+                    objectPosition: `center ${(1 - coverPosition) * 100}%`
+                  }}
+                  className='size-full object-cover'
+                />
+                <div className='scanline-overlay pointer-events-none absolute inset-0 opacity-35' />
+              </div>
             </div>
           )}
         </header>
@@ -244,7 +246,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                 {resolved.prevPost ? (
                   <Link
                     href={`/${resolved.prevPost.slug}`}
-                    className='corner-frame group flex flex-col gap-1.5 rounded-lg border border-white/10 bg-surface p-4 hover:border-accent/45 transition-colors no-underline'
+                    className='corner-frame group flex flex-col gap-1.5 border border-white/10 bg-surface p-4 hover:border-accent/45 transition-colors no-underline'
                   >
                     <span className='text-[11px] text-muted'>← prev_post</span>
                     <span className='font-sans text-sm font-medium text-text group-hover:text-accent transition-colors line-clamp-2'>
@@ -258,7 +260,7 @@ export default async function SlugPage({ params }: SlugPageProps) {
                 {resolved.nextPost ? (
                   <Link
                     href={`/${resolved.nextPost.slug}`}
-                    className='corner-frame group flex flex-col gap-1.5 rounded-lg border border-white/10 bg-surface p-4 text-right hover:border-accent/45 transition-colors no-underline'
+                    className='corner-frame group flex flex-col gap-1.5 border border-white/10 bg-surface p-4 text-right hover:border-accent/45 transition-colors no-underline'
                   >
                     <span className='text-[11px] text-muted'>next_post →</span>
                     <span className='font-sans text-sm font-medium text-text group-hover:text-accent transition-colors line-clamp-2'>

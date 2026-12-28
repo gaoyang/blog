@@ -124,7 +124,7 @@ export function HomeCatalog({
         </div>
 
         {/* 3 Core Engineering Pillar Cards */}
-        <div className='grid grid-cols-1 lg:grid-cols-3 gap-5 mb-6'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-5 mb-6'>
           {DOMAIN_TRACKS.map((track) => {
             const trackPosts = posts
               .filter((p) => matchesTrack(p, track))
@@ -187,7 +187,7 @@ export function HomeCatalog({
         </div>
 
         {/* Interactive htop-style Topic Frequency Matrix */}
-        <div className='corner-frame rounded-xl border border-white/10 bg-surface/85 p-5'>
+        <div className='corner-frame border border-white/10 bg-surface/85 p-5'>
           <div className='mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/8 pb-3 font-mono text-xs'>
             <div className='flex items-center gap-2'>
               <span className='text-accent'>$</span>
@@ -198,11 +198,10 @@ export function HomeCatalog({
             </span>
           </div>
 
-          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2.5 font-mono text-xs'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 min-[920px]:grid-cols-3 gap-x-5 gap-y-2.5 font-mono text-xs'>
             {tags.slice(0, 12).map((tag) => {
               const ratio = tag.count / maxTagCount
               const filledBars = Math.max(1, Math.round(ratio * 10))
-              const barStr = `${'█'.repeat(filledBars)}${'░'.repeat(10 - filledBars)}`
               const selected =
                 activeTag?.toLowerCase() === tag.name.toLowerCase()
 
@@ -211,30 +210,41 @@ export function HomeCatalog({
                   key={tag.name}
                   type='button'
                   onClick={() => setActiveTag(selected ? null : tag.name)}
-                  className={`group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-left transition-all cursor-pointer ${
+                  className={`group flex items-center justify-between gap-2 rounded-[2px] border px-3 py-2 text-left transition-all cursor-pointer ${
                     selected
                       ? 'border-accent bg-accent/14 text-accent shadow-[0_0_16px_rgba(60,255,158,0.16)]'
-                      : 'border-white/6 bg-surface-2/50 hover:border-accent/40 hover:bg-surface-2'
+                      : 'border-white/8 bg-surface-2/55 hover:border-accent/40 hover:bg-surface-2'
                   }`}
                 >
                   <span className='flex items-center gap-2 min-w-0'>
                     <span
-                      className={`rounded border px-1.5 py-0.5 text-[10px] leading-none truncate ${tagToneClasses(tag.tone)}`}
+                      className={`rounded-[2px] border px-1.5 py-0.5 text-[10px] leading-none truncate ${tagToneClasses(tag.tone)}`}
                     >
                       {tag.name}
                     </span>
                   </span>
-                  <span className='flex items-center gap-2 shrink-0 tabular-nums'>
+                  <span className='flex items-center gap-2.5 shrink-0 tabular-nums'>
                     <span
-                      className={`text-[10px] tracking-tighter ${
-                        selected
-                          ? 'text-accent'
-                          : 'text-accent/55 group-hover:text-accent/90'
-                      }`}
+                      aria-hidden='true'
+                      className='inline-flex items-center gap-[2px]'
                     >
-                      [{barStr}]
+                      {Array.from({ length: 10 }, (_, segIdx) => {
+                        const lit = segIdx < filledBars
+                        return (
+                          <span
+                            key={segIdx}
+                            className={`inline-block h-2.5 w-[3px] rounded-[1px] transition-colors ${
+                              lit
+                                ? selected
+                                  ? 'bg-accent shadow-[0_0_6px_rgba(60,255,158,0.75)]'
+                                  : 'bg-accent/70 group-hover:bg-accent'
+                                : 'bg-white/10'
+                            }`}
+                          />
+                        )
+                      })}
                     </span>
-                    <span className='w-5 text-right text-text/90'>
+                    <span className='w-4 text-right text-text/90'>
                       {tag.count}
                     </span>
                   </span>

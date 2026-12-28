@@ -70,11 +70,15 @@ export default async function HomePage() {
         />
         <div
           aria-hidden='true'
-          className='pointer-events-none absolute inset-0 bg-gradient-to-b from-bg/20 via-bg/50 to-bg'
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(7, 8, 10, 0.2) 0%, rgba(7, 8, 10, 0.55) 55%, #07080a 100%)'
+          }}
+          className='pointer-events-none absolute inset-0'
         />
 
         <div className='relative z-10 mx-auto max-w-[1200px] px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-18'>
-          <div className='grid grid-cols-1 lg:grid-cols-[1.24fr_0.76fr] gap-6 lg:gap-7 items-stretch'>
+          <div className='grid grid-cols-1 min-[880px]:grid-cols-[minmax(0,1.22fr)_minmax(0,0.78fr)] gap-6 lg:gap-7 items-stretch'>
             {/* Left: Interactive Shell REPL */}
             <InteractiveShell
               bio={bio}
@@ -87,7 +91,7 @@ export default async function HomePage() {
             />
 
             {/* Right: Neofetch System & Activity Telemetry Panel */}
-            <div className='corner-frame rounded-xl border border-white/12 bg-surface/90 p-6 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.65)] font-mono flex flex-col justify-between gap-5'>
+            <div className='corner-frame border border-white/12 bg-surface/90 p-6 backdrop-blur-md shadow-[0_24px_80px_rgba(0,0,0,0.65)] font-mono flex flex-col justify-between gap-5'>
               <div className='flex items-center justify-between border-b border-white/8 pb-3 text-[11px] text-muted'>
                 <span>
                   <span className='text-accent'>$</span> neofetch --telemetry
@@ -166,8 +170,12 @@ export default async function HomePage() {
                           </span>
                           <div className='h-2 flex-1 overflow-hidden rounded-xs bg-surface-2'>
                             <div
-                              style={{ width: `${pct}%` }}
-                              className='h-full rounded-xs bg-gradient-to-r from-accent/85 to-cyan/80 shadow-[0_0_10px_rgba(60,255,158,0.35)]'
+                              style={{
+                                width: `${pct}%`,
+                                background:
+                                  'linear-gradient(90deg, #3cff9e, #5ee7ff)'
+                              }}
+                              className='h-full rounded-xs shadow-[0_0_10px_rgba(60,255,158,0.35)]'
                             />
                           </div>
                           <span className='w-5 text-right text-text tabular-nums'>
@@ -224,10 +232,7 @@ export default async function HomePage() {
             {featuredPosts.map((post, idx) => {
               const cardCover = optimizeNotionImage(post.cover, 760)
               return (
-                <SpotlightCard
-                  key={post.id}
-                  className='flex flex-col overflow-hidden'
-                >
+                <SpotlightCard key={post.id} className='flex flex-col'>
                   <Link
                     href={`/${post.slug}`}
                     className='flex h-full flex-col no-underline'

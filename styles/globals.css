@@ -145,46 +145,48 @@
   user-select: none;
 }
 
-/* Corner brackets decoration (all 4 corners via pseudo + inner glow) */
+/* Unified sharp terminal corner brackets (never clipped, flush 90° diagonal) */
 .corner-frame {
   position: relative;
+  border-radius: 2px;
+  overflow: visible;
 }
 
 .corner-frame::before,
 .corner-frame::after {
   content: '';
   position: absolute;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
+  border-radius: 0;
   pointer-events: none;
+  z-index: 25;
   transition:
-    border-color 0.25s ease,
-    width 0.25s ease,
-    height 0.25s ease,
-    filter 0.25s ease;
-  z-index: 20;
+    border-color 0.22s ease,
+    width 0.22s ease,
+    height 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .corner-frame::before {
   top: -1px;
   left: -1px;
-  border-top: 1.5px solid rgba(60, 255, 158, 0.5);
-  border-left: 1.5px solid rgba(60, 255, 158, 0.5);
+  border-top: 2px solid rgba(60, 255, 158, 0.72);
+  border-left: 2px solid rgba(60, 255, 158, 0.72);
 }
 
 .corner-frame::after {
   right: -1px;
   bottom: -1px;
-  border-right: 1.5px solid rgba(94, 231, 255, 0.5);
-  border-bottom: 1.5px solid rgba(94, 231, 255, 0.5);
+  border-right: 2px solid rgba(60, 255, 158, 0.72);
+  border-bottom: 2px solid rgba(60, 255, 158, 0.72);
 }
 
 .corner-frame:hover::before,
 .corner-frame:hover::after {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-color: #3cff9e;
-  filter: drop-shadow(0 0 6px rgba(60, 255, 158, 0.65));
 }
 
 /* Phosphor & cyber bloom helpers */

@@ -85,136 +85,138 @@ export function LatestPostsTable({
 
   return (
     <>
-      <div className='corner-frame rounded-lg border border-white/10 bg-surface/85 overflow-hidden'>
-        {/* Table header */}
-        <div className='hidden md:grid grid-cols-[52px_108px_1fr_210px_76px] items-center gap-4 border-b border-white/8 bg-surface-2/85 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted'>
-          <span>idx</span>
-          <span>date</span>
-          <span>article // summary</span>
-          <span>tags</span>
-          <span className='text-right'>read</span>
-        </div>
+      <div className='corner-frame border border-white/10 bg-surface/85'>
+        <div className='overflow-hidden rounded-[2px]'>
+          {/* Table header */}
+          <div className='hidden md:grid md:grid-cols-[48px_104px_minmax(0,1fr)_196px_72px] items-center gap-4 border-b border-white/8 bg-surface-2/85 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted'>
+            <span>idx</span>
+            <span>date</span>
+            <span>article // summary</span>
+            <span>tags</span>
+            <span className='text-right'>read</span>
+          </div>
 
-        <ul
-          className='divide-y divide-white/6'
-          onMouseLeave={() => setHoveredTarget(null)}
-        >
-          {posts.map((post, idx) => {
-            const isSelected = idx === selectedIndex
-            const displayMinutes =
-              post.readMinutes ?? estimateFallbackMinutes(post)
-            return (
-              <li
-                key={post.id}
-                onMouseEnter={() => {
-                  setSelectedIndex(idx)
-                  if (post.cover) {
-                    setHoveredTarget({
-                      cover: post.cover,
-                      title: post.title,
-                      slug: post.slug
-                    })
-                  } else {
-                    setHoveredTarget(null)
-                  }
-                }}
-                className={`group relative transition-colors ${
-                  isSelected ? 'bg-accent/[0.08]' : 'hover:bg-white/[0.028]'
-                }`}
-              >
-                <div className='grid grid-cols-1 md:grid-cols-[52px_108px_1fr_210px_76px] items-baseline md:items-center gap-y-2 gap-x-4 px-4 py-3.5'>
-                  {/* Index */}
-                  <div className='hidden md:flex items-center gap-1.5 font-mono text-xs text-muted/75 tabular-nums'>
-                    <span
-                      className={`text-accent transition-opacity ${
-                        isSelected
-                          ? 'opacity-100'
-                          : 'opacity-0 group-hover:opacity-80'
-                      }`}
-                    >
-                      ▸
-                    </span>
-                    <span>{String(idx + 1).padStart(2, '0')}</span>
-                  </div>
-
-                  {/* Date + mobile read time */}
-                  <div className='flex items-center justify-between md:justify-start font-mono text-xs text-muted tabular-nums'>
-                    <span>{formatDate(post.published)}</span>
-                    <span className='md:hidden text-[11px] text-muted/80'>
-                      ~{displayMinutes} min
-                    </span>
-                  </div>
-
-                  {/* Title + Excerpt */}
-                  <Link
-                    href={`/${post.slug}`}
-                    className='min-w-0 block no-underline'
-                  >
-                    <div className='flex items-center gap-2'>
-                      {post.icon && (
-                        <span className='shrink-0 text-sm opacity-95'>
-                          {post.icon}
-                        </span>
-                      )}
+          <ul
+            className='divide-y divide-white/6'
+            onMouseLeave={() => setHoveredTarget(null)}
+          >
+            {posts.map((post, idx) => {
+              const isSelected = idx === selectedIndex
+              const displayMinutes =
+                post.readMinutes ?? estimateFallbackMinutes(post)
+              return (
+                <li
+                  key={post.id}
+                  onMouseEnter={() => {
+                    setSelectedIndex(idx)
+                    if (post.cover) {
+                      setHoveredTarget({
+                        cover: post.cover,
+                        title: post.title,
+                        slug: post.slug
+                      })
+                    } else {
+                      setHoveredTarget(null)
+                    }
+                  }}
+                  className={`group relative transition-colors ${
+                    isSelected ? 'bg-accent/[0.08]' : 'hover:bg-white/[0.028]'
+                  }`}
+                >
+                  <div className='grid grid-cols-1 md:grid-cols-[48px_104px_minmax(0,1fr)_196px_72px] items-baseline md:items-center gap-y-2 gap-x-4 px-4 py-3.5'>
+                    {/* Index */}
+                    <div className='hidden md:flex items-center gap-1.5 font-mono text-xs text-muted/75 tabular-nums'>
                       <span
-                        className={`truncate font-sans text-[15.5px] font-medium transition-colors ${
+                        className={`text-accent transition-opacity ${
                           isSelected
-                            ? 'text-accent'
-                            : 'text-white group-hover:text-accent'
+                            ? 'opacity-100'
+                            : 'opacity-0 group-hover:opacity-80'
                         }`}
                       >
-                        {post.title}
+                        ▸
+                      </span>
+                      <span>{String(idx + 1).padStart(2, '0')}</span>
+                    </div>
+
+                    {/* Date + mobile read time */}
+                    <div className='flex items-center justify-between md:justify-start font-mono text-xs text-muted tabular-nums'>
+                      <span>{formatDate(post.published)}</span>
+                      <span className='md:hidden text-[11px] text-muted/80'>
+                        ~{displayMinutes} min
                       </span>
                     </div>
-                    {post.description && (
-                      <p className='mt-0.5 truncate font-sans text-xs text-muted/85'>
-                        {post.description}
-                      </p>
-                    )}
-                  </Link>
 
-                  {/* Tags */}
-                  <div className='flex flex-wrap items-center gap-1.5'>
-                    {post.tags.slice(0, 3).map((tag) => {
-                      const isTagActive =
-                        activeTag?.toLowerCase() === tag.name.toLowerCase()
-                      return onSelectTag ? (
-                        <button
-                          key={tag.name}
-                          type='button'
-                          onClick={() =>
-                            onSelectTag(isTagActive ? null : tag.name)
-                          }
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none transition-colors cursor-pointer ${
-                            isTagActive
-                              ? 'border-accent bg-accent/20 text-accent'
-                              : `${tagToneClasses(tag.tone)} hover:border-accent/60`
+                    {/* Title + Excerpt */}
+                    <Link
+                      href={`/${post.slug}`}
+                      className='min-w-0 block no-underline'
+                    >
+                      <div className='flex items-center gap-2'>
+                        {post.icon && (
+                          <span className='shrink-0 text-sm opacity-95'>
+                            {post.icon}
+                          </span>
+                        )}
+                        <span
+                          className={`truncate font-sans text-[15.5px] font-medium transition-colors ${
+                            isSelected
+                              ? 'text-accent'
+                              : 'text-white group-hover:text-accent'
                           }`}
                         >
-                          {tag.name}
-                        </button>
-                      ) : (
-                        <span
-                          key={tag.name}
-                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none ${tagToneClasses(tag.tone)}`}
-                        >
-                          {tag.name}
+                          {post.title}
                         </span>
-                      )
-                    })}
-                  </div>
+                      </div>
+                      {post.description && (
+                        <p className='mt-0.5 truncate font-sans text-xs text-muted/85'>
+                          {post.description}
+                        </p>
+                      )}
+                    </Link>
 
-                  {/* Read minutes */}
-                  <div className='hidden md:block text-right font-mono text-xs text-muted tabular-nums'>
-                    {post.readMinutes
-                      ? `${post.readMinutes} min`
-                      : `~${displayMinutes} min`}
+                    {/* Tags */}
+                    <div className='flex flex-wrap items-center gap-1.5'>
+                      {post.tags.slice(0, 3).map((tag) => {
+                        const isTagActive =
+                          activeTag?.toLowerCase() === tag.name.toLowerCase()
+                        return onSelectTag ? (
+                          <button
+                            key={tag.name}
+                            type='button'
+                            onClick={() =>
+                              onSelectTag(isTagActive ? null : tag.name)
+                            }
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none transition-colors cursor-pointer ${
+                              isTagActive
+                                ? 'border-accent bg-accent/20 text-accent'
+                                : `${tagToneClasses(tag.tone)} hover:border-accent/60`
+                            }`}
+                          >
+                            {tag.name}
+                          </button>
+                        ) : (
+                          <span
+                            key={tag.name}
+                            className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none ${tagToneClasses(tag.tone)}`}
+                          >
+                            {tag.name}
+                          </span>
+                        )
+                      })}
+                    </div>
+
+                    {/* Read minutes */}
+                    <div className='hidden md:block text-right font-mono text-xs text-muted tabular-nums'>
+                      {post.readMinutes
+                        ? `${post.readMinutes} min`
+                        : `~${displayMinutes} min`}
+                    </div>
                   </div>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
       </div>
 
       <div className='mt-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted'>

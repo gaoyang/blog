@@ -100,7 +100,7 @@ export function BootSequence() {
         phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className='corner-frame w-full max-w-xl rounded-lg border border-accent/30 bg-surface p-5 shadow-[0_0_60px_rgba(60,255,158,0.12)]'>
+      <div className='corner-frame w-full max-w-xl border border-accent/30 bg-surface p-5 shadow-[0_0_60px_rgba(60,255,158,0.12)]'>
         <div className='mb-3 flex items-center justify-between border-b border-white/8 pb-2 text-[11px] text-muted'>
           <span className='text-accent phosphor-glow'>
             BOOT // gaoyang@lgysh

@@ -104,6 +104,7 @@ export default async function RootLayout({
   return (
     <html
       lang={site.language}
+      data-scroll-behavior='smooth'
       className={`${GeistSans.variable} ${GeistMono.variable} dark`}
       suppressHydrationWarning
     >
