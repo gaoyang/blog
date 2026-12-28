@@ -145,7 +145,7 @@
   user-select: none;
 }
 
-/* Corner brackets decoration */
+/* Corner brackets decoration (all 4 corners via pseudo + inner glow) */
 .corner-frame {
   position: relative;
 }
@@ -154,29 +154,138 @@
 .corner-frame::after {
   content: '';
   position: absolute;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   pointer-events: none;
-  transition: border-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    width 0.25s ease,
+    height 0.25s ease,
+    filter 0.25s ease;
+  z-index: 20;
 }
 
 .corner-frame::before {
   top: -1px;
   left: -1px;
-  border-top: 1.5px solid rgba(60, 255, 158, 0.42);
-  border-left: 1.5px solid rgba(60, 255, 158, 0.42);
+  border-top: 1.5px solid rgba(60, 255, 158, 0.5);
+  border-left: 1.5px solid rgba(60, 255, 158, 0.5);
 }
 
 .corner-frame::after {
   right: -1px;
   bottom: -1px;
-  border-right: 1.5px solid rgba(60, 255, 158, 0.42);
-  border-bottom: 1.5px solid rgba(60, 255, 158, 0.42);
+  border-right: 1.5px solid rgba(94, 231, 255, 0.5);
+  border-bottom: 1.5px solid rgba(94, 231, 255, 0.5);
 }
 
 .corner-frame:hover::before,
 .corner-frame:hover::after {
-  border-color: rgba(60, 255, 158, 0.9);
+  width: 15px;
+  height: 15px;
+  border-color: #3cff9e;
+  filter: drop-shadow(0 0 6px rgba(60, 255, 158, 0.65));
+}
+
+/* Phosphor & cyber bloom helpers */
+.phosphor-glow {
+  text-shadow:
+    0 0 14px rgba(60, 255, 158, 0.38),
+    0 0 32px rgba(60, 255, 158, 0.14);
+}
+
+.cyan-glow {
+  text-shadow:
+    0 0 14px rgba(94, 231, 255, 0.36),
+    0 0 28px rgba(94, 231, 255, 0.12);
+}
+
+/* Ambient vertical laser scan sweep in hero */
+@keyframes hero-laser-sweep {
+  0% {
+    transform: translateY(-10%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+.hero-scanbeam {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(60, 255, 158, 0.06) 45%,
+    rgba(60, 255, 158, 0.32) 50%,
+    rgba(94, 231, 255, 0.08) 55%,
+    transparent
+  );
+  animation: hero-laser-sweep 7.5s linear infinite;
+}
+
+/* Chromatic micro-glitch title effect */
+@keyframes cyber-glitch-pulse {
+  0%,
+  92%,
+  100% {
+    text-shadow:
+      0 0 18px rgba(60, 255, 158, 0.25),
+      0 0 0 transparent;
+    transform: translate(0, 0);
+  }
+  93% {
+    text-shadow:
+      -2px 0 rgba(60, 255, 158, 0.85),
+      2px 0 rgba(255, 94, 168, 0.85);
+    transform: translate(-0.5px, 0);
+  }
+  95% {
+    text-shadow:
+      2px 0 rgba(94, 231, 255, 0.85),
+      -2px 0 rgba(255, 94, 168, 0.75);
+    transform: translate(0.5px, 0);
+  }
+  96% {
+    text-shadow:
+      0 0 18px rgba(60, 255, 158, 0.25),
+      0 0 0 transparent;
+    transform: translate(0, 0);
+  }
+}
+
+.cyber-glitch {
+  animation: cyber-glitch-pulse 6.4s infinite;
+}
+
+.cyber-glitch:hover {
+  text-shadow:
+    -1.5px 0 rgba(60, 255, 158, 0.9),
+    1.5px 0 rgba(255, 94, 168, 0.85),
+    0 0 20px rgba(60, 255, 158, 0.35);
+}
+
+/* Status LED pulse */
+@keyframes led-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 8px rgba(60, 255, 158, 0.85);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 2px rgba(60, 255, 158, 0.3);
+  }
+}
+
+.animate-led {
+  animation: led-pulse 2.2s ease-in-out infinite;
 }
 
 /* Shiki code blocks */

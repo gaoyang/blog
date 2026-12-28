@@ -1,27 +1,65 @@
 import type { ExtendedRecordMap } from 'notion-types'
-import { idToUuid, parsePageId } from 'notion-utils'
-import pMemoize from 'p-memoize'
+import { idToUuid, parsePageId, uuidToId } from 'notion-utils'
+import pMap from 'p-map'
 import { cache } from 'react'
 
 import { notion } from './client'
 import { getSiteData } from './posts'
 import { estimateReadTime } from './read-time'
+import { createSwrCache } from './swr-cache'
 import { extractToc } from './toc'
-import type { ResolvedRoute } from './types'
+import type { Post, ResolvedRoute } from './types'
 
-const getNotionPageMemoized = pMemoize(
-  async (pageId: string): Promise<ExtendedRecordMap> =>
-    notion.getPage(idToUuid(pageId), {
-      ofetchOptions: { timeout: 30_000 }
-    }),
+const readMinutesStore = new Map<string, number>()
+let warmingInProgress = false
+
+const getNotionPageSwr = createSwrCache(
+  async (cleanId: string): Promise<ExtendedRecordMap> => {
+    const recordMap = await notion.getPage(idToUuid(cleanId), {
+      ofetchOptions: { timeout: 25_000 }
+    })
+    try {
+      const rt = estimateReadTime(recordMap, cleanId)
+      readMinutesStore.set(cleanId, rt.minutes)
+    } catch {
+      // Ignore read-time cache errors
+    }
+    return recordMap
+  },
   {
-    cacheKey: ([pageId]) => `${pageId}:${Math.floor(Date.now() / 60_000)}`
+    freshMs: 120_000,
+    maxAgeMs: 24 * 3_600_000
   }
 )
 
 export const getNotionPage = cache(async (pageId: string) =>
-  getNotionPageMemoized(pageId)
+  getNotionPageSwr(uuidToId(pageId))
 )
+
+export function getQuickReadMinutes(post: Post): number | null {
+  return readMinutesStore.get(uuidToId(post.id)) ?? null
+}
+
+export function warmPostsInBackground(posts: Post[]): void {
+  if (warmingInProgress) return
+  const uncached = posts.filter((p) => !readMinutesStore.has(uuidToId(p.id)))
+  if (uncached.length === 0) return
+
+  warmingInProgress = true
+  void pMap(
+    uncached,
+    async (post) => {
+      try {
+        await getNotionPageSwr(uuidToId(post.id))
+      } catch {
+        // Ignore background warm failures
+      }
+    },
+    { concurrency: 3 }
+  ).finally(() => {
+    warmingInProgress = false
+  })
+}
 
 export const resolveRoute = cache(
   async (rawSlug: string): Promise<ResolvedRoute | null> => {

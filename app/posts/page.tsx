@@ -5,7 +5,7 @@ import { Scramble } from '@/components/fx/Scramble'
 import { PostsArchive } from '@/components/posts/PostsArchive'
 import { getSiteData } from '@/lib/notion'
 
-export const revalidate = 60
+export const revalidate = 300
 
 export const metadata: Metadata = {
   title: 'Posts',

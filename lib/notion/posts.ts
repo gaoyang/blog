@@ -9,12 +9,12 @@ import {
   idToUuid,
   uuidToId
 } from 'notion-utils'
-import pMemoize from 'p-memoize'
 import { cache } from 'react'
 
 import { site } from '@/lib/site'
 
 import { notion } from './client'
+import { createSwrCache } from './swr-cache'
 import type {
   Post,
   SiteData,
@@ -402,10 +402,11 @@ async function fetchSiteDataImpl(): Promise<SiteData> {
   }
 }
 
-const getSiteDataMemoized = pMemoize(fetchSiteDataImpl, {
-  cacheKey: () => String(Math.floor(Date.now() / 60_000))
+const getSiteDataSwr = createSwrCache(() => fetchSiteDataImpl(), {
+  freshMs: 60_000,
+  maxAgeMs: 24 * 3_600_000
 })
 
 export const getSiteData = cache(async (): Promise<SiteData> =>
-  getSiteDataMemoized()
+  getSiteDataSwr('site')
 )

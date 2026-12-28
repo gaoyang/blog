@@ -256,7 +256,7 @@ export function CommandPalette({
             <span>↵ select</span>
             <span>/ quick open</span>
           </div>
-          <span className='text-accent/80'>lgysh.cn</span>
+          <span className='text-accent/80'>gaoyang@lgysh</span>
         </div>
       </div>
     </Command.Dialog>

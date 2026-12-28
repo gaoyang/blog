@@ -1,5 +1,10 @@
 export { notion } from './client'
-export { getNotionPage, resolveRoute } from './page'
+export {
+  getNotionPage,
+  getQuickReadMinutes,
+  resolveRoute,
+  warmPostsInBackground
+} from './page'
 export { getSiteData } from './posts'
 export { estimateReadTime } from './read-time'
 export { extractToc } from './toc'

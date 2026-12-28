@@ -15,6 +15,7 @@ import { CrtOverlay } from '@/components/chrome/CrtOverlay'
 import { Header, type NavPageLink } from '@/components/chrome/Header'
 import { StatusLine } from '@/components/chrome/StatusLine'
 import { TerminalProvider } from '@/components/chrome/TerminalProvider'
+import { CyberCursor } from '@/components/fx/CyberCursor'
 import { getSiteData } from '@/lib/notion'
 import { host, site } from '@/lib/site'
 
@@ -120,6 +121,7 @@ export default async function RootLayout({
           <CommandPalette posts={palettePosts} pages={navPages} />
           <BootSequence />
           <CrtOverlay />
+          <CyberCursor />
         </TerminalProvider>
       </body>
     </html>

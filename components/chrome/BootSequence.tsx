@@ -7,27 +7,27 @@ const BOOT_KEY = 'gy_boot_done'
 const BOOT_LINES = [
   {
     delay: 0,
-    text: '[  0.004] BIOS lgysh.cn v2.6 :: terminal kernel initializing…',
+    text: '[  0.002] BIOS lgysh v2.8 :: terminal kernel initializing…',
     tone: 'muted'
   },
   {
-    delay: 160,
-    text: '[  0.118] MOUNT /notion/blog-posts (isr=60s) ............. OK',
+    delay: 90,
+    text: '[  0.064] MOUNT /notion/blog-posts (swr-cache) ........... OK',
     tone: 'text'
   },
   {
-    delay: 340,
-    text: '[  0.291] LOAD shiki@github-dark + katex + mermaid ....... OK',
+    delay: 180,
+    text: '[  0.142] LOAD shiki + katex + mermaid + vector-field .... OK',
     tone: 'text'
   },
   {
-    delay: 540,
-    text: '[  0.482] ATTACH cmdk(⌘K) + vim-nav(j/k) + ascii-field ... OK',
+    delay: 280,
+    text: '[  0.238] ATTACH cmdk(⌘K) + interactive-shell + hud ...... OK',
     tone: 'text'
   },
   {
-    delay: 740,
-    text: '[  0.712] LOGIN gaoyang@lgysh:~ .......................... READY',
+    delay: 380,
+    text: '[  0.340] LOGIN gaoyang@lgysh:~ .......................... READY',
     tone: 'accent'
   }
 ] as const
@@ -69,13 +69,13 @@ export function BootSequence() {
     timers.push(
       window.setTimeout(() => {
         setPhase('fading')
-      }, 1000)
+      }, 540)
     )
 
     timers.push(
       window.setTimeout(() => {
         setPhase('done')
-      }, 1220)
+      }, 690)
     )
 
     function skip() {
@@ -96,22 +96,24 @@ export function BootSequence() {
     <div
       onClick={() => setPhase('done')}
       role='presentation'
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-bg/98 p-6 font-mono transition-opacity duration-200 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-bg/96 p-6 font-mono transition-opacity duration-150 ${
         phase === 'fading' ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className='w-full max-w-xl rounded-lg border border-white/10 bg-surface p-5 shadow-2xl'>
+      <div className='corner-frame w-full max-w-xl rounded-lg border border-accent/30 bg-surface p-5 shadow-[0_0_60px_rgba(60,255,158,0.12)]'>
         <div className='mb-3 flex items-center justify-between border-b border-white/8 pb-2 text-[11px] text-muted'>
-          <span className='text-accent'>BOOT // lgysh.cn</span>
+          <span className='text-accent phosphor-glow'>
+            BOOT // gaoyang@lgysh
+          </span>
           <span>press any key to skip</span>
         </div>
-        <div className='space-y-1.5 text-xs sm:text-[13px] leading-relaxed min-h-[124px]'>
+        <div className='space-y-1.5 text-xs sm:text-[13px] leading-relaxed min-h-[120px]'>
           {BOOT_LINES.slice(0, visibleCount).map((line) => (
             <div
               key={line.text}
               className={
                 line.tone === 'accent'
-                  ? 'text-accent font-semibold'
+                  ? 'text-accent font-semibold phosphor-glow'
                   : line.tone === 'muted'
                     ? 'text-muted'
                     : 'text-text/90'

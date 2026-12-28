@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className='corner-frame w-full max-w-xl rounded-xl border border-white/12 bg-surface p-6 sm:p-8 font-mono shadow-2xl'>
         <div className='mb-4 flex items-center justify-between border-b border-white/8 pb-3 text-xs text-muted'>
           <span className='text-magenta'>exit 127 // NOT_FOUND</span>
-          <span>lgysh.cn</span>
+          <span>gaoyang@lgysh</span>
         </div>
 
         <div className='space-y-3 text-sm'>

@@ -16,12 +16,32 @@ export interface LatestPostRow extends Post {
   readMinutes: number | null
 }
 
-export function LatestPostsTable({ posts }: { posts: LatestPostRow[] }) {
+function estimateFallbackMinutes(post: Post): number {
+  const base = Math.max(
+    4,
+    Math.min(12, Math.round((post.title.length + post.description.length) / 14))
+  )
+  return base
+}
+
+export function LatestPostsTable({
+  posts,
+  activeTag,
+  onSelectTag
+}: {
+  posts: LatestPostRow[]
+  activeTag?: string | null
+  onSelectTag?: (tag: string | null) => void
+}) {
   const router = useRouter()
   const { paletteOpen } = useTerminal()
   const [selectedIndex, setSelectedIndex] = useState<number>(-1)
   const [hoveredTarget, setHoveredTarget] =
     useState<CursorPreviewTarget | null>(null)
+
+  useEffect(() => {
+    setSelectedIndex(-1)
+  }, [activeTag])
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -65,12 +85,13 @@ export function LatestPostsTable({ posts }: { posts: LatestPostRow[] }) {
 
   return (
     <>
-      <div className='rounded-lg border border-white/10 bg-surface/80 overflow-hidden'>
+      <div className='corner-frame rounded-lg border border-white/10 bg-surface/85 overflow-hidden'>
         {/* Table header */}
-        <div className='hidden md:grid grid-cols-[112px_180px_1fr_84px] items-center gap-4 border-b border-white/8 bg-surface-2/75 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted'>
+        <div className='hidden md:grid grid-cols-[52px_108px_1fr_210px_76px] items-center gap-4 border-b border-white/8 bg-surface-2/85 px-4 py-2.5 font-mono text-[11px] uppercase tracking-wider text-muted'>
+          <span>idx</span>
           <span>date</span>
+          <span>article // summary</span>
           <span>tags</span>
-          <span>name</span>
           <span className='text-right'>read</span>
         </div>
 
@@ -80,6 +101,8 @@ export function LatestPostsTable({ posts }: { posts: LatestPostRow[] }) {
         >
           {posts.map((post, idx) => {
             const isSelected = idx === selectedIndex
+            const displayMinutes =
+              post.readMinutes ?? estimateFallbackMinutes(post)
             return (
               <li
                 key={post.id}
@@ -95,73 +118,108 @@ export function LatestPostsTable({ posts }: { posts: LatestPostRow[] }) {
                     setHoveredTarget(null)
                   }
                 }}
-                className={`group transition-colors ${
-                  isSelected ? 'bg-accent/[0.08]' : 'hover:bg-white/[0.025]'
+                className={`group relative transition-colors ${
+                  isSelected ? 'bg-accent/[0.08]' : 'hover:bg-white/[0.028]'
                 }`}
               >
-                <Link
-                  href={`/${post.slug}`}
-                  className='grid grid-cols-1 md:grid-cols-[112px_180px_1fr_84px] items-baseline md:items-center gap-y-1.5 gap-x-4 px-4 py-3.5 no-underline'
-                >
-                  <div className='flex items-center justify-between md:justify-start gap-2 font-mono text-xs text-muted tabular-nums'>
-                    <span className='flex items-center gap-1.5'>
-                      <span
-                        className={`text-accent transition-opacity ${
-                          isSelected
-                            ? 'opacity-100'
-                            : 'opacity-0 group-hover:opacity-70'
-                        }`}
-                      >
-                        ▸
-                      </span>
-                      {formatDate(post.published)}
-                    </span>
-                    <span className='md:hidden text-[11px] text-muted/80'>
-                      {post.readMinutes ? `${post.readMinutes} min` : '--'}
-                    </span>
-                  </div>
-
-                  <div className='flex flex-wrap items-center gap-1.5'>
-                    {post.tags.slice(0, 2).map((tag) => (
-                      <span
-                        key={tag.name}
-                        className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none ${tagToneClasses(tag.tone)}`}
-                      >
-                        {tag.name}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className='min-w-0 flex items-center gap-2'>
-                    {post.icon && (
-                      <span className='shrink-0 text-sm opacity-90'>
-                        {post.icon}
-                      </span>
-                    )}
+                <div className='grid grid-cols-1 md:grid-cols-[52px_108px_1fr_210px_76px] items-baseline md:items-center gap-y-2 gap-x-4 px-4 py-3.5'>
+                  {/* Index */}
+                  <div className='hidden md:flex items-center gap-1.5 font-mono text-xs text-muted/75 tabular-nums'>
                     <span
-                      className={`truncate font-sans text-[15px] font-medium transition-colors ${
+                      className={`text-accent transition-opacity ${
                         isSelected
-                          ? 'text-accent'
-                          : 'text-text group-hover:text-white'
+                          ? 'opacity-100'
+                          : 'opacity-0 group-hover:opacity-80'
                       }`}
                     >
-                      {post.title}
+                      ▸
+                    </span>
+                    <span>{String(idx + 1).padStart(2, '0')}</span>
+                  </div>
+
+                  {/* Date + mobile read time */}
+                  <div className='flex items-center justify-between md:justify-start font-mono text-xs text-muted tabular-nums'>
+                    <span>{formatDate(post.published)}</span>
+                    <span className='md:hidden text-[11px] text-muted/80'>
+                      ~{displayMinutes} min
                     </span>
                   </div>
 
-                  <div className='hidden md:block text-right font-mono text-xs text-muted tabular-nums'>
-                    {post.readMinutes ? `${post.readMinutes} min` : '--'}
+                  {/* Title + Excerpt */}
+                  <Link
+                    href={`/${post.slug}`}
+                    className='min-w-0 block no-underline'
+                  >
+                    <div className='flex items-center gap-2'>
+                      {post.icon && (
+                        <span className='shrink-0 text-sm opacity-95'>
+                          {post.icon}
+                        </span>
+                      )}
+                      <span
+                        className={`truncate font-sans text-[15.5px] font-medium transition-colors ${
+                          isSelected
+                            ? 'text-accent'
+                            : 'text-white group-hover:text-accent'
+                        }`}
+                      >
+                        {post.title}
+                      </span>
+                    </div>
+                    {post.description && (
+                      <p className='mt-0.5 truncate font-sans text-xs text-muted/85'>
+                        {post.description}
+                      </p>
+                    )}
+                  </Link>
+
+                  {/* Tags */}
+                  <div className='flex flex-wrap items-center gap-1.5'>
+                    {post.tags.slice(0, 3).map((tag) => {
+                      const isTagActive =
+                        activeTag?.toLowerCase() === tag.name.toLowerCase()
+                      return onSelectTag ? (
+                        <button
+                          key={tag.name}
+                          type='button'
+                          onClick={() =>
+                            onSelectTag(isTagActive ? null : tag.name)
+                          }
+                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none transition-colors cursor-pointer ${
+                            isTagActive
+                              ? 'border-accent bg-accent/20 text-accent'
+                              : `${tagToneClasses(tag.tone)} hover:border-accent/60`
+                          }`}
+                        >
+                          {tag.name}
+                        </button>
+                      ) : (
+                        <span
+                          key={tag.name}
+                          className={`rounded border px-1.5 py-0.5 font-mono text-[10px] leading-none ${tagToneClasses(tag.tone)}`}
+                        >
+                          {tag.name}
+                        </span>
+                      )
+                    })}
                   </div>
-                </Link>
+
+                  {/* Read minutes */}
+                  <div className='hidden md:block text-right font-mono text-xs text-muted tabular-nums'>
+                    {post.readMinutes
+                      ? `${post.readMinutes} min`
+                      : `~${displayMinutes} min`}
+                  </div>
+                </div>
               </li>
             )
           })}
         </ul>
       </div>
 
-      <div className='mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted'>
+      <div className='mt-3.5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-muted'>
         <span className='hidden sm:inline text-[11px] text-muted/75'>
-          hint: press{' '}
+          vim keys:{' '}
           <kbd className='rounded border border-white/15 bg-surface px-1 py-0.5 text-text'>
             j
           </kbd>{' '}
@@ -169,20 +227,37 @@ export function LatestPostsTable({ posts }: { posts: LatestPostRow[] }) {
           <kbd className='rounded border border-white/15 bg-surface px-1 py-0.5 text-text'>
             k
           </kbd>{' '}
-          to select,{' '}
+          move ·{' '}
           <kbd className='rounded border border-white/15 bg-surface px-1 py-0.5 text-text'>
             ↵
           </kbd>{' '}
-          to open
+          open · hover row for cover preview
         </span>
-        <Link
-          href='/posts'
-          className='ml-auto inline-flex items-center gap-1.5 rounded border border-white/12 bg-surface px-3 py-1.5 text-text hover:border-accent/50 hover:text-accent transition-colors no-underline'
-        >
-          <span className='text-accent'>$</span>
-          <span>ls ./posts --all</span>
-          <span>→</span>
-        </Link>
+        <div className='ml-auto flex items-center gap-2'>
+          {activeTag && onSelectTag && (
+            <button
+              type='button'
+              onClick={() => onSelectTag(null)}
+              className='rounded border border-amber/40 bg-amber/10 px-2.5 py-1.5 text-amber hover:bg-amber/18 transition-colors cursor-pointer'
+            >
+              reset --tag={activeTag}
+            </button>
+          )}
+          <Link
+            href={
+              activeTag
+                ? `/posts?tag=${encodeURIComponent(activeTag)}`
+                : '/posts'
+            }
+            className='inline-flex items-center gap-1.5 rounded border border-white/12 bg-surface px-3 py-1.5 text-text hover:border-accent/50 hover:text-accent transition-colors no-underline'
+          >
+            <span className='text-accent'>$</span>
+            <span>
+              tree ./posts {activeTag ? `--tag=${activeTag}` : '--all'}
+            </span>
+            <span>→</span>
+          </Link>
+        </div>
       </div>
 
       <CursorPreview target={hoveredTarget} />

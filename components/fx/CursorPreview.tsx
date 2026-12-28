@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+import { optimizeNotionImage } from '@/lib/format'
+
 export interface CursorPreviewTarget {
   cover: string
   title: string
@@ -62,9 +64,10 @@ export function CursorPreview({
       </div>
       <div className='relative aspect-video w-full overflow-hidden bg-bg'>
         <img
-          src={target.cover}
+          src={optimizeNotionImage(target.cover, 480) ?? target.cover}
           alt=''
-          className='size-full object-cover brightness-90 contrast-105'
+          decoding='async'
+          className='size-full object-cover brightness-95 contrast-105'
         />
         <div className='scanline-overlay absolute inset-0 opacity-60' />
       </div>

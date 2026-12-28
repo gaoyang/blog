@@ -6,11 +6,11 @@ import { ReadingProgress } from '@/components/chrome/ReadingProgress'
 import { TableOfContents } from '@/components/chrome/TableOfContents'
 import { Scramble } from '@/components/fx/Scramble'
 import { NotionRenderer } from '@/components/notion/BlockRenderer'
-import { formatDate, tagToneClasses } from '@/lib/format'
+import { formatDate, optimizeNotionImage, tagToneClasses } from '@/lib/format'
 import { getSiteData, resolveRoute } from '@/lib/notion'
 import { host, site } from '@/lib/site'
 
-export const revalidate = 60
+export const revalidate = 300
 export const dynamicParams = true
 
 interface SlugPageProps {
@@ -31,8 +31,12 @@ export async function generateMetadata({
   const { slug } = await params
   const resolved = await resolveRoute(slug)
 
-  if (!resolved || resolved.kind === 'redirect') {
+  if (!resolved) {
     return {}
+  }
+
+  if (resolved.kind === 'redirect') {
+    permanentRedirect(resolved.to)
   }
 
   if (resolved.kind === 'post') {
@@ -203,8 +207,9 @@ export default async function SlugPage({ params }: SlugPageProps) {
           {cover && (
             <div className='corner-frame relative mt-8 aspect-video w-full overflow-hidden rounded-lg border border-white/12 bg-surface'>
               <img
-                src={cover}
+                src={optimizeNotionImage(cover, 1400) ?? cover}
                 alt={title}
+                decoding='async'
                 style={{
                   objectPosition: `center ${(1 - coverPosition) * 100}%`
                 }}

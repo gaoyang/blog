@@ -36,6 +36,29 @@ export function formatUptime(oldestTimestamp: number | null): string {
   return `${days}d`
 }
 
+export function optimizeNotionImage(
+  rawUrl: string | null | undefined,
+  width = 1200
+): string | null {
+  if (!rawUrl) return null
+  try {
+    const parsed = new URL(rawUrl)
+    if (
+      (parsed.hostname.endsWith('notion.so') &&
+        parsed.pathname.startsWith('/image/')) ||
+      parsed.hostname.endsWith('notionusercontent.com')
+    ) {
+      if (!parsed.searchParams.has('width')) {
+        parsed.searchParams.set('width', String(width))
+      }
+      return parsed.toString()
+    }
+  } catch {
+    // Relative or non-standard URL
+  }
+  return rawUrl
+}
+
 export function tagToneClasses(tone: TagTone): string {
   switch (tone) {
     case 'green':

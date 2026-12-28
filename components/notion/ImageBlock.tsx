@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react'
 
+import { optimizeNotionImage } from '@/lib/format'
+
 export function ImageBlock({
   src,
   alt,
@@ -14,6 +16,7 @@ export function ImageBlock({
   caption?: React.ReactNode
 }) {
   const [open, setOpen] = useState(false)
+  const inlineSrc = optimizeNotionImage(src, 1200) ?? src
 
   useEffect(() => {
     if (!open) return
@@ -34,9 +37,10 @@ export function ImageBlock({
           style={width ? { width: `min(100%, ${width}px)` } : undefined}
         >
           <img
-            src={src}
+            src={inlineSrc}
             alt={alt}
             loading='lazy'
+            decoding='async'
             className='block w-full h-auto transition-transform duration-300 group-hover:scale-[1.01]'
           />
           <span className='pointer-events-none absolute right-2.5 bottom-2.5 rounded border border-white/15 bg-bg/80 px-2 py-0.5 font-mono text-[10px] text-muted opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100'>
