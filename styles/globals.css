@@ -1,0 +1,254 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #07080a;
+  --color-surface: #0d0f12;
+  --color-surface-2: #13161b;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-text: #e6e8eb;
+  --color-muted: #8b929c;
+  --color-accent: #3cff9e;
+  --color-cyan: #5ee7ff;
+  --color-amber: #ffb347;
+  --color-magenta: #ff5ea8;
+
+  --font-sans:
+    var(--font-geist-sans), 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB',
+    system-ui, -apple-system, sans-serif;
+  --font-mono:
+    var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #07080a;
+    color: #e6e8eb;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    padding-bottom: 2.25rem;
+  }
+
+  ::selection {
+    background-color: #3cff9e;
+    color: #07080a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #07080a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(60, 255, 158, 0.4);
+  }
+}
+
+/* Subtle global film grain via inline SVG feTurbulence */
+.noise-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Article & archive background dot grid */
+.bg-dot-grid {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.07) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Subtle architectural grid for hero */
+.bg-fine-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Scanline texture on cover images */
+.scanline-overlay {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+
+/* Optional CRT toggle overlay */
+.crt-scanlines {
+  background:
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.24) 50%),
+    radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.52) 100%);
+  background-size:
+    100% 3px,
+    100% 100%;
+}
+
+/* Prose link with animated accent gradient underline */
+.prose-link {
+  color: var(--color-cyan);
+  text-decoration: none;
+  background-image: linear-gradient(90deg, #3cff9e, #5ee7ff);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(94, 231, 255, 0.28);
+  transition:
+    background-size 0.25s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.prose-link:hover {
+  color: #3cff9e;
+  border-color: transparent;
+  background-size: 100% 1.5px;
+}
+
+/* Heading markdown prefix */
+.notion-heading::before {
+  content: attr(data-prefix);
+  color: rgba(60, 255, 158, 0.32);
+  font-size: 0.72em;
+  font-weight: 500;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+/* Corner brackets decoration */
+.corner-frame {
+  position: relative;
+}
+
+.corner-frame::before,
+.corner-frame::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  transition: border-color 0.25s ease;
+}
+
+.corner-frame::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid rgba(60, 255, 158, 0.42);
+  border-left: 1.5px solid rgba(60, 255, 158, 0.42);
+}
+
+.corner-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1.5px solid rgba(60, 255, 158, 0.42);
+  border-bottom: 1.5px solid rgba(60, 255, 158, 0.42);
+}
+
+.corner-frame:hover::before,
+.corner-frame:hover::after {
+  border-color: rgba(60, 255, 158, 0.9);
+}
+
+/* Shiki code blocks */
+.notion-shiki pre {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font-family: var(--font-mono);
+}
+
+.notion-shiki code {
+  font-family: var(--font-mono);
+  counter-reset: line;
+}
+
+/* KaTeX dark mode tweaks */
+.katex-display {
+  margin: 0.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex {
+  color: #e6e8eb;
+}
+
+/* Blinking terminal cursor */
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-cursor {
+  animation: terminal-blink 1.05s steps(1) infinite;
+}
+
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-palette-in {
+  animation: palette-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* cmdk selection styling */
+[cmdk-item][data-selected='true'] {
+  background-color: rgba(60, 255, 158, 0.12);
+  border-color: rgba(60, 255, 158, 0.35);
+  color: #ffffff;
+}
+
+/* Global reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
