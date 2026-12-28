@@ -1,27 +1,30 @@
-// used for rendering equations (optional)
 import 'katex/dist/katex.min.css'
-// used for code syntax highlighting (optional)
-import 'prismjs/themes/prism-coy.css'
-// core styles shared by all of react-notion-x (required)
-import 'react-notion-x/styles.css'
-// global styles shared across the entire site
-import '@/styles/global.css'
-// global style overrides for notion
-import '@/styles/notion.css'
-// global style overrides for prism theme (optional)
-import '@/styles/prism-theme.css'
+import '@/styles/globals.css'
 
+import { GeistMono } from 'geist/font/mono'
+import { GeistSans } from 'geist/font/sans'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
-import * as config from '@/lib/config'
-
-import { Providers } from './providers'
+import { BootSequence } from '@/components/chrome/BootSequence'
+import {
+  CommandPalette,
+  type PalettePostItem
+} from '@/components/chrome/CommandPalette'
+import { CrtOverlay } from '@/components/chrome/CrtOverlay'
+import { Header, type NavPageLink } from '@/components/chrome/Header'
+import { StatusLine } from '@/components/chrome/StatusLine'
+import { TerminalProvider } from '@/components/chrome/TerminalProvider'
+import { getSiteData } from '@/lib/notion'
+import { host, site } from '@/lib/site'
 
 export const metadata: Metadata = {
-  metadataBase: new URL(config.host),
-  title: config.name,
-  description: config.description,
+  metadataBase: new URL(host),
+  title: {
+    default: site.name,
+    template: `%s | ${site.name}`
+  },
+  description: site.description,
   manifest: '/manifest.json',
   icons: {
     shortcut: '/favicon.ico',
@@ -42,22 +45,22 @@ export const metadata: Metadata = {
       'application/rss+xml': [
         {
           url: '/feed',
-          title: config.name
+          title: site.name
         }
       ]
     }
   },
   openGraph: {
     type: 'website',
-    siteName: config.name,
-    title: config.name,
-    description: config.description
+    siteName: site.name,
+    title: site.name,
+    description: site.description
   },
   twitter: {
-    card: 'summary',
-    creator: config.twitter ? `@${config.twitter}` : undefined,
-    title: config.name,
-    description: config.description
+    card: 'summary_large_image',
+    creator: site.twitter ? `@${site.twitter}` : undefined,
+    title: site.name,
+    description: site.description
   },
   other: {
     'mobile-web-app-capable': 'yes'
@@ -68,23 +71,56 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    {
-      media: '(prefers-color-scheme: light)',
-      color: '#fefffe'
-    },
-    {
-      media: '(prefers-color-scheme: dark)',
-      color: '#2d3439'
-    }
-  ]
+  themeColor: '#07080a'
 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({
+  children
+}: {
+  children: ReactNode
+}) {
+  let palettePosts: PalettePostItem[] = []
+  let navPages: NavPageLink[] = []
+
+  try {
+    const siteData = await getSiteData()
+    palettePosts = siteData.posts.map((post) => ({
+      slug: post.slug,
+      title: post.title,
+      description: post.description,
+      tags: post.tags.map((t) => t.name),
+      published: post.published,
+      icon: post.icon
+    }))
+    navPages = siteData.pages.map((p) => ({
+      slug: p.slug,
+      title: p.title
+    }))
+  } catch (err) {
+    console.warn('Failed to preload site data in layout:', err)
+  }
+
   return (
-    <html lang='en' suppressHydrationWarning>
-      <body>
-        <Providers>{children}</Providers>
+    <html
+      lang={site.language}
+      className={`${GeistSans.variable} ${GeistMono.variable} dark`}
+      suppressHydrationWarning
+    >
+      <body
+        id='top'
+        className='bg-bg text-text antialiased selection:bg-accent selection:text-bg'
+      >
+        <div className='noise-overlay' aria-hidden='true' />
+        <TerminalProvider>
+          <Header pages={navPages} />
+          <main className='relative min-h-[calc(100dvh-5.5rem)]'>
+            {children}
+          </main>
+          <StatusLine postCount={palettePosts.length} />
+          <CommandPalette posts={palettePosts} pages={navPages} />
+          <BootSequence />
+          <CrtOverlay />
+        </TerminalProvider>
       </body>
     </html>
   )

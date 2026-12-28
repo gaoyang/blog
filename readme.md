@@ -1,6 +1,49 @@
-<p align="center">
-  <img src="public/favicon-192x192.png" height="64" width="64">
-  <h1 align="center">Lif Blog</h1>
-</p>
+# Gaoyang's Blog
 
-My blog.
+Dev-tool terminal themed personal blog built with **Next.js 16 (App Router)**, **Tailwind CSS v4**, **Shiki**, and a custom **Notion block renderer** synced directly from a public Notion workspace with ISR (`revalidate = 60`).
+
+## Architecture
+
+- **Data Layer (`lib/notion/`)**: Fetches the public root page (`site.config.ts`) via `notion-client`, parses the `Blog Posts` inline database and child pages (`About`, `Contact`), maps Notion tags to terminal accent tones, computes TOC & reading time, and permanently redirects legacy UUID/canonical URLs to clean slugs.
+- **Custom Notion Renderer (`components/notion/`)**: Server-rendered block components supporting rich text (inline KaTeX, page mentions, internal links, highlights), grouped nested lists, tables, callouts, toggles, columns, synced blocks, lightbox images, Shiki syntax highlighting (`github-dark-default`), and dark-themed Mermaid diagrams.
+- **Terminal Chrome & FX (`components/chrome/`, `components/fx/`)**:
+  - Interactive Canvas2D `AsciiField` hero background
+  - `Scramble` text decode, `Typewriter`, `SpotlightCard` with 3D tilt, and desktop `CursorPreview`
+  - `⌘K` / `/` Command Palette (`cmdk`) with fuzzy search, random post, URL copy, and CRT toggle
+  - Vim-inspired bottom `StatusLine`, `j`/`k`/`Enter` homepage table navigation, one-time session `BootSequence`, and optional CRT scanline mode
+- **Metadata & Feeds**: `/feed` (RSS), `/sitemap.xml`, `/robots.txt`, and dynamic OpenGraph image (`app/opengraph-image.tsx`).
+
+## Notion Database Properties
+
+The `Blog Posts` database under the root page uses these properties:
+
+| Property      | Type         | Purpose                           |
+| ------------- | ------------ | --------------------------------- |
+| `Name`        | Title        | Article title                     |
+| `Slug`        | Text         | Canonical URL path (`/<slug>`)    |
+| `Description` | Text         | Summary shown on cards & metadata |
+| `Tags`        | Multi-select | Topic filters (`--tag=xxx`)       |
+| `Published`   | Date         | Publication date & sort order     |
+| `Public`      | Checkbox     | Unchecked posts are hidden        |
+| `Featured`    | Checkbox     | Pinned in homepage featured cards |
+| `Author`      | Text         | Author attribution                |
+
+Page covers and emoji/image icons are read from Notion's native page cover and icon fields.
+
+## Local Development
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Quality Checks
+
+```bash
+pnpm fix:format   # oxfmt
+pnpm fix:lint     # oxlint
+pnpm test         # format + lint + tsc --noEmit
+pnpm build        # production build & static pre-render
+```
