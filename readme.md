@@ -47,3 +47,7 @@ pnpm fix:lint     # oxlint
 pnpm test         # format + lint + tsc --noEmit
 pnpm build        # production build & static pre-render
 ```
+
+## License
+
+MIT © [Gaoyang](https://github.com/gaoyang). Originally inspired by [nextjs-notion-starter-kit](https://github.com/transitive-bullshit/nextjs-notion-starter-kit) and powered by `notion-client`.
