@@ -31,9 +31,32 @@ export const metadata: Metadata = {
     shortcut: '/favicon.ico',
     icon: [
       {
+        url: '/favicon.svg',
+        type: 'image/svg+xml'
+      },
+      {
         url: '/favicon.png',
         type: 'image/png',
         sizes: '32x32'
+      },
+      {
+        url: '/favicon-192x192.png',
+        type: 'image/png',
+        sizes: '192x192'
+      }
+    ],
+    apple: [
+      {
+        url: '/favicon-192x192.png',
+        type: 'image/png',
+        sizes: '192x192'
+      }
+    ],
+    other: [
+      {
+        rel: 'mask-icon',
+        url: '/safari-pinned-tab.svg',
+        color: '#3cff9e'
       }
     ]
   },

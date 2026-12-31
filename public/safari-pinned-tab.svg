@@ -1,3 +1,17 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path fill-rule="evenodd" clip-rule="evenodd" d="M8.22656 25.3281V6.67188H11.3359V22.2188H20.6641V25.3281H8.22656ZM22.2188 6.67188H25.3281V25.3281H22.2188V6.67188ZM12.8906 6.67188V20.6641H16V16H20.6641V12.8906H16V9.78125H20.6641V6.67188H12.8906Z" fill="#25292E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <path
+    d="M 364 154 A 144 144 0 1 0 262 400 L 358 400 Q 394 400 394 364 L 394 266"
+    stroke="#000000"
+    stroke-width="48"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M 220 208 L 272 260 L 220 312"
+    stroke="#000000"
+    stroke-width="30"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+  <rect x="288" y="284" width="66" height="30" fill="#000000" />
 </svg>

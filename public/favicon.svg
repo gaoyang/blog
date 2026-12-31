@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect width="512" height="512" fill="#07080a" />
+  <!-- Terminal underscore _ acting as the G crossbar (tucked 2px under stem for zero seam) -->
+  <rect x="290" y="286" width="84" height="28" fill="#3cff9e" />
+  <!-- Geometric uppercase G with flat top-right diagonal cut and crisp right vertical stem -->
+  <path
+    d="M 364 154 A 144 144 0 1 0 262 400 L 358 400 Q 394 400 394 364 L 394 266"
+    stroke="#e6e8eb"
+    stroke-width="46"
+    stroke-linecap="butt"
+    stroke-linejoin="round"
+  />
+  <!-- Terminal chevron > in electric mint -->
+  <path
+    d="M 224 212 L 274 262 L 224 312"
+    stroke="#3cff9e"
+    stroke-width="28"
+    stroke-linecap="butt"
+    stroke-linejoin="miter"
+  />
+</svg>

@@ -3,6 +3,11 @@
   "short_name": "Gaoyang's Blog",
   "icons": [
     {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    },
+    {
       "src": "/favicon.png",
       "type": "image/png",
       "sizes": "32x32"
@@ -18,7 +23,7 @@
       "sizes": "192x192"
     }
   ],
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#07080a",
+  "background_color": "#07080a",
   "display": "standalone"
 }
