@@ -6,6 +6,7 @@ import { useEffect } from 'react'
 
 import { formatDate } from '@/lib/format'
 import { socialLinks } from '@/lib/site'
+import { trackEvent } from '@/lib/umami'
 
 import type { NavPageLink } from './Header'
 import { useTerminal } from './TerminalProvider'
@@ -113,7 +114,14 @@ export function CommandPalette({
               <Command.Item
                 key={post.slug}
                 value={`${post.title} ${post.description} ${post.tags.join(' ')} ${post.slug}`}
-                onSelect={() => runAndClose(() => router.push(`/${post.slug}`))}
+                onSelect={() =>
+                  runAndClose(() => {
+                    void trackEvent('command_palette_post_select', {
+                      slug: post.slug
+                    })
+                    router.push(`/${post.slug}`)
+                  })
+                }
                 className='flex items-center justify-between gap-3 rounded-lg border border-transparent px-3 py-2.5 text-text/90 cursor-pointer transition-colors'
               >
                 <div className='min-w-0 flex-1'>
@@ -220,7 +228,12 @@ export function CommandPalette({
 
             <Command.Item
               value='rss feed xml subscribe'
-              onSelect={() => runAndClose(() => window.open('/feed', '_blank'))}
+              onSelect={() =>
+                runAndClose(() => {
+                  void trackEvent('rss_click', { source: 'command_palette' })
+                  window.open('/feed', '_blank')
+                })
+              }
               className='flex items-center justify-between rounded-lg border border-transparent px-3 py-2 text-text/90 cursor-pointer'
             >
               <span>

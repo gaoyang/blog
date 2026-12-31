@@ -71,6 +71,8 @@ export function Header({ pages }: { pages: NavPageLink[] }) {
 
             <a
               href='/feed'
+              data-umami-event='rss_click'
+              data-umami-event-source='header'
               className='rounded px-1.5 py-0.5 text-muted hover:text-amber hover:bg-white/4 border border-transparent transition-colors no-underline'
             >
               [<Scramble text='rss' trigger='hover' duration={240} />]

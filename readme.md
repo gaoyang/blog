@@ -39,6 +39,18 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Umami Analytics
+
+Add the blog as a website in Umami. Copy the script URL and website ID from its tracking code into `UMAMI_SCRIPT_URL` and `UMAMI_WEBSITE_ID` on the deployment, then rebuild. For local testing, set both in `.env.local`.
+
+The script tracks visitors, referrers, and pageviews, including client-side article navigation. The Umami dashboard shows article views by page path.
+
+| Event | When it fires | Event data |
+| --- | --- | --- |
+| `rss_click` | The RSS entry is used | `source` |
+| `command_palette_post_select` | An article is selected from the command palette | `slug` |
+| `copy_code` | A code block is successfully copied |  |
+
 ## Quality Checks
 
 ```bash

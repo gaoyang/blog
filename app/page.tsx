@@ -345,6 +345,8 @@ export default async function HomePage() {
           <SpotlightCard className='p-4'>
             <a
               href='/feed'
+              data-umami-event='rss_click'
+              data-umami-event-source='home'
               className='flex flex-col gap-2 no-underline h-full justify-between'
             >
               <div className='flex items-center justify-between text-[11px] text-muted'>

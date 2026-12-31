@@ -4,6 +4,7 @@ import '@/styles/globals.css'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 
 import { BootSequence } from '@/components/chrome/BootSequence'
@@ -18,6 +19,9 @@ import { TerminalProvider } from '@/components/chrome/TerminalProvider'
 import { CyberCursor } from '@/components/fx/CyberCursor'
 import { getSiteData } from '@/lib/notion'
 import { host, site } from '@/lib/site'
+
+const umamiScriptUrl = process.env.UMAMI_SCRIPT_URL
+const umamiWebsiteId = process.env.UMAMI_WEBSITE_ID
 
 export const metadata: Metadata = {
   metadataBase: new URL(host),
@@ -147,6 +151,13 @@ export default async function RootLayout({
           <CrtOverlay />
           <CyberCursor />
         </TerminalProvider>
+        {umamiScriptUrl && umamiWebsiteId && (
+          <Script
+            src={umamiScriptUrl}
+            data-website-id={umamiWebsiteId}
+            strategy='afterInteractive'
+          />
+        )}
       </body>
     </html>
   )

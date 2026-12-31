@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 
+import { trackEvent } from '@/lib/umami'
+
 export function CopyButton({
   text,
   className = ''
@@ -14,6 +16,7 @@ export function CopyButton({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(text)
+      void trackEvent('copy_code')
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
